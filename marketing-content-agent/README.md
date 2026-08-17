@@ -184,6 +184,18 @@ make clean             # remove generated data/ artifacts
 
 ---
 
+### 4.6 Secrets & Setup
+
+All configuration lives in a local **`.env`** file — start from the committed template:
+
+```bash
+cp .env.example .env      # then set GROQ_API_KEY=gsk_...
+```
+
+- **`.env` is git-ignored and must never be committed.** The only required secret is `GROQ_API_KEY`; every other key is optional (see [§6 Environment Variables](#6-environment-variables)).
+- **Keep real keys in `.env` (local) or your host/platform's environment only** — never in source, commit history, or a `my.env`-style file. If a key is ever exposed, **rotate it** at the provider's console immediately.
+- **`.env.example`** documents every supported variable with placeholder values — copy it, don't edit it in place.
+
 ## 5. API Reference
 
 Base path: **`/api/v1`** (except `/health`) — full interactive docs at `/docs`, ReDoc at `/redoc`.
